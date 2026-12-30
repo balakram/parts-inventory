@@ -33,6 +33,7 @@ main h2{padding:1.25rem 0 .75rem}
 .seg button:focus-visible{outline-offset:-3px}
 .sort{display:flex;align-items:center;gap:.5rem}.sort select{width:auto}
 .sum{color:var(--soft);font-size:.9375rem;margin-top:.5rem}
+.notice{background:var(--card);border:2px solid var(--act);border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}.notice a{font-weight:700;padding:.4rem 0}
 /* the cabinet */
 .unit{margin:.5rem 0 1.5rem}.unit h2{font-size:1.2rem;padding:.4rem 0 .5rem}
 .rack{background:var(--steel);border-radius:8px;padding:7px;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));box-shadow:inset 0 0 0 2px var(--steel2)}

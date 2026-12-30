@@ -36,13 +36,14 @@
         </div>
         <p id="sum" class="sum" aria-live="polite"></p>
       </header>
+      <p id="off" class="notice" hidden><span><b>This device is not connected.</b> Changes you make here stay on this device.</span> <a href="#settings">Connect it</a></p>
       <div id="list"></div>
     </section>
     <section id="v-activity" hidden><h2>Activity</h2><ol id="log" class="log"></ol></section>
     <section id="v-settings" hidden class="settings">
       <h2>Sync and backup</h2>
       <div class="block"><h3>Sync between devices</h3>
-        <p>Every device can see the last synced list. To save changes from this device, connect it with a GitHub key.</p>
+        <p>Every device can see the last synced list. To save changes from this device, connect it with a GitHub key. Do this once on each phone and PC. The same key works on all of them.</p>
         <details><summary>How to get a key</summary><ol>
           <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Parts+cabinet&amp;contents=write" target="_blank" rel="noopener">GitHub's new token page</a>.</li>
           <li>Under Repository access, choose Only select repositories and pick <b id="rname"></b>.</li>

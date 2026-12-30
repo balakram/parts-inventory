@@ -74,25 +74,29 @@ function theme(){const t=store.get(TH)||'auto';t==='auto'?delete document.docume
 let cur=null,next=null,timer;const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 const st=m=>$('#sync').textContent=m,H=()=>({Authorization:'Bearer '+store.get(TK),Accept:'application/vnd.github+json'});
 const enc=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)},dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-async function api(p,o={}){const r=await fetch(API+p,{cache:'no-store',...o,headers:H()});if(!r.ok){const e=Error(r.status);e.s=r.status;throw e}return r.json()}
+async function api(p,o={}){const r=await fetch(API+p,{cache:'no-store',signal:AbortSignal.timeout(20000),...o,headers:H()});if(!r.ok){const e=Error(r.status);e.s=r.status;throw e}return r.json()}
 const same=(a,b)=>JSON.stringify(pack(a))===JSON.stringify(pack(b));
 /* one sync at a time; a call during a sync runs once more after it */
-function sync(){if(cur)return next||(next=cur.then(()=>{next=null;return sync()}));return cur=run().finally(()=>{cur=null})}
-async function run(){const token=store.get(TK);$('#fix').hidden=true;try{
- if(!token){const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,{cache:'no-store'});if(r.ok){S=merge(S,norm(await r.json()));persist();render()}st('Changes save on this device only');return}
- st('Syncing');for(let n=0;;n++){let sha,remote=norm({});
+const take=d=>{const m=merge(S,d);if(!same(m,S)){S=m;persist();render()}};
+function sync(quiet){if(cur)return next||(next=cur.then(()=>{next=null;return sync()}));return cur=run(quiet===true).finally(()=>{cur=null})}
+async function run(quiet){const token=store.get(TK);$('#fix').hidden=true;try{
+ if(!token){let r=await fetch(`${API}/contents/${FILE}?ref=${BRANCH}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,{cache:'no-store'});if(r.ok)take(norm(await r.json()));st('Not connected. Changes stay on this device');return}
+ if(!quiet)st('Syncing');for(let n=0;;n++){let sha,remote=norm({});
   try{const f=await api(`/contents/${FILE}?ref=${BRANCH}`);sha=f.sha;remote=norm(JSON.parse(dec(f.content)))}catch(e){if(e.s!==404)throw e;
    try{await api('/git/ref/heads/'+BRANCH)}catch(x){if(x.s!==404)throw x;const m=await api('/git/ref/heads/main');await api('/git/refs',{method:'POST',body:JSON.stringify({ref:'refs/heads/'+BRANCH,sha:m.object.sha})})}}
-  S=merge(S,remote);persist();render();if(sha&&same(S,remote))break;
+  take(remote);if(sha&&same(S,remote))break;
   try{await api('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Update parts list',branch:BRANCH,sha,content:enc(JSON.stringify(pack(S),null,1))})});break}catch(e){if((e.s===409||e.s===422)&&n<3)continue;throw e}}
  st('Synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}
- catch(e){if(token&&navigator.onLine&&(e.s===403||e.s===404))$('#fix').hidden=false;st(!navigator.onLine?'Offline. Changes are saved here and sync later':token?(e.s===401?'GitHub key expired. Connect again':e.s===403||e.s===404?'GitHub key needs permission to save. See Sync and backup':'Sync failed. Changes are saved on this device'):'Changes save on this device only')}}
+ catch(e){if(token&&navigator.onLine&&(e.s===403||e.s===404))$('#fix').hidden=false;st(!navigator.onLine?'Offline. Changes are saved here and sync later':token?(e.s===401?'GitHub key expired. Connect again':e.s===403||e.s===404?'GitHub key needs permission to save. See Sync and backup':'Sync failed. Changes are saved on this device'):'Not connected. Changes stay on this device')}}
 function queue(){if(!store.get(TK))return;clearTimeout(timer);timer=setTimeout(sync,1500)}
-function conn(){const c=!!store.get(TK);$('#conn').hidden=c;$('#connected').hidden=!c}
+function conn(){const c=!!store.get(TK);$('#conn').hidden=c;$('#connected').hidden=!c;$('#off').hidden=c}
 $('#rname').textContent=REPO;
 $('#conn').onsubmit=e=>{e.preventDefault();const v=$('#tok').value.trim();if(!v)return;if(!store.set(TK,v))return say('This browser can’t keep the key. Turn off private browsing and try again.');$('#tok').value='';conn();sync().then(()=>say($('#sync').textContent))};
-$('#now').onclick=()=>sync().then(()=>say($('#sync').textContent));$('#disc').onclick=()=>{$('#fix').hidden=true;store.set(TK,null);conn();st('Changes save on this device only')};
-addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#panel').open)sync()});
+$('#now').onclick=()=>sync().then(()=>say($('#sync').textContent));$('#disc').onclick=()=>{$('#fix').hidden=true;store.set(TK,null);conn();st('Not connected. Changes stay on this device')};
+addEventListener('online',()=>sync());
+/* while the page is open, look for changes from other devices */
+setInterval(()=>{if(store.get(TK)&&!document.hidden&&navigator.onLine&&!$('#panel').open)sync(true)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#panel').open)sync()});
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{S=merge(S,norm(JSON.parse(e.newValue)));render()}catch{}});
 theme();conn();route();render();sync();
 if('serviceWorker'in navigator&&gh)navigator.serviceWorker.register('sw.js').catch(()=>{});
