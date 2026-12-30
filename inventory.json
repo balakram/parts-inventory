@@ -7,14 +7,14 @@
    "name": "Raspberry Pi 5, 4GB",
    "cat": "Boards",
    "have": 1,
-   "use": 1,
+   "use": 0,
    "place": "",
    "where": "",
    "from": "Robu, Dec 2026",
    "paid": 17939,
    "note": "Price is for the whole kit (parts 1, 8, 9, 10 and 11)",
    "seen": false,
-   "u": 1798638216015,
+   "u": 1798638256238,
    "del": false
   },
   {
@@ -23,14 +23,14 @@
    "name": "ESP WROOM 32 MCU module v1.1",
    "cat": "Boards",
    "have": 3,
-   "use": 2,
+   "use": 0,
    "place": "",
    "where": "",
    "from": "Robu, Dec 2026",
    "paid": 1245,
    "note": "",
    "seen": false,
-   "u": 1798638218501,
+   "u": 1798638254813,
    "del": false
   },
   {
@@ -611,6 +611,21 @@
   }
  ],
  "log": [
+  {
+   "id": "mya6s0oe0xp068",
+   "t": 1798638256238,
+   "x": "Returned 1 Raspberry Pi 5, 4GB"
+  },
+  {
+   "id": "mya6rzktb2a7v6",
+   "t": 1798638254813,
+   "x": "Returned 1 ESP WROOM 32 MCU module v1.1"
+  },
+  {
+   "id": "mya6rz8lf4nohi",
+   "t": 1798638254373,
+   "x": "Returned 1 ESP WROOM 32 MCU module v1.1"
+  },
   {
    "id": "mya6r7k5hntelk",
    "t": 1798638218501,
