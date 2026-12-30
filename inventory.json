@@ -7,14 +7,14 @@
    "name": "Raspberry Pi 5, 4GB",
    "cat": "Boards",
    "have": 1,
-   "use": 0,
+   "use": 1,
    "place": "",
    "where": "",
    "from": "Robu, Dec 2026",
    "paid": 17939,
    "note": "Price is for the whole kit (parts 1, 8, 9, 10 and 11)",
    "seen": false,
-   "u": 1798637290191,
+   "u": 1798637712729,
    "del": false
   },
   {
@@ -30,7 +30,7 @@
    "paid": 1245,
    "note": "",
    "seen": false,
-   "u": 0,
+   "u": 1798615421283,
    "del": false
   },
   {
@@ -46,7 +46,7 @@
    "paid": 1698,
    "note": "",
    "seen": false,
-   "u": 0,
+   "u": 1798615422857,
    "del": false
   },
   {
@@ -612,13 +612,58 @@
  ],
  "log": [
   {
+   "id": "mya6gdax9pd5ek",
+   "t": 1798637712729,
+   "x": "Took 1 Raspberry Pi 5, 4GB"
+  },
+  {
    "id": "mya67b9r6ivfls",
    "t": 1798637290191,
    "x": "Returned 1 Raspberry Pi 5, 4GB"
   },
   {
+   "id": "mya675ozdnxtzo",
+   "t": 1798637282963,
+   "x": "Returned 1 Raspberry Pi 5, 4GB"
+  },
+  {
    "id": "mya66str6unp0r",
    "t": 1798637266287,
+   "x": "Took 1 Raspberry Pi 5, 4GB"
+  },
+  {
+   "id": "mya62ir3fu1161",
+   "t": 1798637066607,
+   "x": "Took 1 Raspberry Pi 5, 4GB"
+  },
+  {
+   "id": "my9t6mbt39f1k5",
+   "t": 1798615422857,
+   "x": "Returned 1 ESP32-S3 DevKit N16R8 (16MB flash, 8MB PSRAM)"
+  },
+  {
+   "id": "my9t6l439fzpt6",
+   "t": 1798615421283,
+   "x": "Returned 1 ESP WROOM 32 MCU module v1.1"
+  },
+  {
+   "id": "my9t6kl07l6rkx",
+   "t": 1798615420596,
+   "x": "Returned 1 Raspberry Pi 5, 4GB"
+  },
+  {
+   "id": "my9t5pdfllc7ey",
+   "t": 1798615380147,
+   "x": "Took 1 ESP32-S3 DevKit N16R8 (16MB flash, 8MB PSRAM)"
+  },
+  {
+   "id": "my9t5ohfbaen82",
+   "t": 1798615378996,
+   "x": "Took 1 ESP WROOM 32 MCU module v1.1"
+  },
+  {
+   "id": "my9t5n5wkab458",
+   "t": 1798615377284,
    "x": "Took 1 Raspberry Pi 5, 4GB"
   }
  ]
