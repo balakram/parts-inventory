@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parts cabinet</title>
+<meta name="description" content="Track electronics parts: what I have, what is in use and where it is kept.">
+<meta name="theme-color" content="#1D4E7E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>Parts cabinet</h1>
+    <nav class="views" aria-label="Main">
+      <a href="#parts" data-v="parts">Parts</a>
+      <a href="#activity" data-v="activity">Activity</a>
+      <a href="#settings" data-v="settings">Sync and backup</a>
+    </nav>
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+    <p class="syncline" id="sync" role="status"></p>
+  </aside>
+  <main>
+    <section id="v-parts">
+      <header class="bar">
+        <div class="searchrow">
+          <input id="q" type="search" placeholder="Search parts, boxes, projects" aria-label="Search parts" autocomplete="off">
+          <button class="primary" id="add">Add part</button>
+        </div>
+        <div class="tools">
+          <div class="seg" id="status" role="group" aria-label="Show"></div>
+          <label class="sort">Sort <select id="sort"><option value="cat">By category</option><option value="name">By name</option><option value="use">Most in use</option></select></label>
+          <button id="print" class="quiet">Print list</button>
+        </div>
+        <p id="sum" class="sum" aria-live="polite"></p>
+      </header>
+      <div id="list"></div>
+    </section>
+    <section id="v-activity" hidden><h2>Activity</h2><ol id="log" class="log"></ol></section>
+    <section id="v-settings" hidden class="settings">
+      <h2>Sync and backup</h2>
+      <div class="block"><h3>Sync between devices</h3>
+        <p>Every device can see the last synced list. To save changes from this device, connect it with a GitHub key.</p>
+        <details><summary>How to get a key</summary><ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a>.</li>
+          <li>Under Repository access, choose Only select repositories and pick <b id="rname"></b>.</li>
+          <li>Under Permissions, set Contents to Read and write.</li>
+          <li>Generate the token, copy it and paste it below.</li></ol></details>
+        <form id="conn"><label>GitHub key<input id="tok" type="password" autocomplete="off" required></label><button class="primary">Connect</button></form>
+        <div id="connected" hidden><button id="now" class="primary">Sync now</button> <button id="disc">Disconnect</button></div>
+        <p class="hint">The key stays in this browser. Use it only on your own devices. The synced list is public, because the repository is public.</p>
+      </div>
+      <div class="block"><h3>Backup</h3><p>Save a copy, or open the list in Excel.</p>
+        <button id="ej">Download backup</button> <button id="ec">Download for Excel (CSV)</button>
+        <label class="btn">Restore backup<input id="ij" type="file" accept=".json,application/json"></label></div>
+      <div class="block"><h3>Look</h3><div class="seg" id="theme" role="group" aria-label="Theme"></div></div>
+    </section>
+  </main>
+</div>
+<nav class="tabs" aria-label="Main"><a href="#parts" data-v="parts">Parts</a><a href="#activity" data-v="activity">Activity</a><a href="#settings" data-v="settings">Sync</a></nav>
+<dialog id="panel" aria-labelledby="ptitle"><form id="form" novalidate>
+  <header><h2 id="ptitle"></h2><button type="button" id="close">Close</button></header>
+  <div class="fields">
+    <label class="w">Name<input name="name" required maxlength="120"></label>
+    <p class="err" id="err" role="alert"></p>
+    <label>Have<input name="have" type="number" inputmode="numeric" min="0" max="99999"></label>
+    <label>In use<input name="use" type="number" inputmode="numeric" min="0" max="99999"></label>
+    <label class="w">Kept in<input name="place" placeholder="Box 1" list="places" maxlength="60"></label>
+    <label class="w">Used in<input name="where" placeholder="Project name" maxlength="120"></label>
+    <label class="w">Category<input name="cat" list="catlist" maxlength="40"></label>
+    <label>Bought from<input name="from" maxlength="80"></label>
+    <label>Paid (₹)<input name="paid" type="number" inputmode="decimal" min="0" step="0.01"></label>
+    <label class="w">Notes<textarea name="note" rows="3" maxlength="500"></textarea></label>
+    <label class="w tick"><input name="seen" type="checkbox"> I have seen this part and the count is right</label>
+  </div>
+  <footer><button class="primary" type="submit">Save</button><button type="button" id="del" class="danger">Delete</button></footer>
+</form><datalist id="places"></datalist><datalist id="catlist"></datalist></dialog>
+<div id="toast" popover="manual" role="status"><span></span><button></button></div>
+<div id="sheet"></div>
+<script src="seed.js"></script><script src="app.js"></script>
+</body></html>
