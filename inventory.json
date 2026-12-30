@@ -7,14 +7,14 @@
    "name": "Raspberry Pi 5, 4GB",
    "cat": "Boards",
    "have": 1,
-   "use": 1,
+   "use": 0,
    "place": "",
    "where": "",
    "from": "Robu, Dec 2026",
    "paid": 17939,
    "note": "Price is for the whole kit (parts 1, 8, 9, 10 and 11)",
    "seen": false,
-   "u": 1798637712729,
+   "u": 1798638140262,
    "del": false
   },
   {
@@ -611,6 +611,11 @@
   }
  ],
  "log": [
+  {
+   "id": "mya6pj6u0yfweb",
+   "t": 1798638140262,
+   "x": "Returned 1 Raspberry Pi 5, 4GB"
+  },
   {
    "id": "mya6gdax9pd5ek",
    "t": 1798637712729,
