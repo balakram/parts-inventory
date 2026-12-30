@@ -78,7 +78,7 @@ async function api(p,o={}){const r=await fetch(API+p,{cache:'no-store',...o,head
 const same=(a,b)=>JSON.stringify(pack(a))===JSON.stringify(pack(b));
 /* one sync at a time; a call during a sync runs once more after it */
 function sync(){if(cur)return next||(next=cur.then(()=>{next=null;return sync()}));return cur=run().finally(()=>{cur=null})}
-async function run(){const token=store.get(TK);try{
+async function run(){const token=store.get(TK);$('#fix').hidden=true;try{
  if(!token){const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,{cache:'no-store'});if(r.ok){S=merge(S,norm(await r.json()));persist();render()}st('Changes save on this device only');return}
  st('Syncing');for(let n=0;;n++){let sha,remote=norm({});
   try{const f=await api(`/contents/${FILE}?ref=${BRANCH}`);sha=f.sha;remote=norm(JSON.parse(dec(f.content)))}catch(e){if(e.s!==404)throw e;
@@ -86,12 +86,12 @@ async function run(){const token=store.get(TK);try{
   S=merge(S,remote);persist();render();if(sha&&same(S,remote))break;
   try{await api('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Update parts list',branch:BRANCH,sha,content:enc(JSON.stringify(pack(S),null,1))})});break}catch(e){if((e.s===409||e.s===422)&&n<3)continue;throw e}}
  st('Synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}
- catch(e){st(!navigator.onLine?'Offline. Changes are saved here and sync later':token?(e.s===401?'GitHub key expired. Connect again':e.s===403||e.s===404?'GitHub key can’t write to this repository':'Sync failed. Changes are saved on this device'):'Changes save on this device only')}}
+ catch(e){if(token&&navigator.onLine&&(e.s===403||e.s===404))$('#fix').hidden=false;st(!navigator.onLine?'Offline. Changes are saved here and sync later':token?(e.s===401?'GitHub key expired. Connect again':e.s===403||e.s===404?'GitHub key needs permission to save. See Sync and backup':'Sync failed. Changes are saved on this device'):'Changes save on this device only')}}
 function queue(){if(!store.get(TK))return;clearTimeout(timer);timer=setTimeout(sync,1500)}
 function conn(){const c=!!store.get(TK);$('#conn').hidden=c;$('#connected').hidden=!c}
 $('#rname').textContent=REPO;
 $('#conn').onsubmit=e=>{e.preventDefault();const v=$('#tok').value.trim();if(!v)return;if(!store.set(TK,v))return say('This browser can’t keep the key. Turn off private browsing and try again.');$('#tok').value='';conn();sync().then(()=>say($('#sync').textContent))};
-$('#now').onclick=()=>sync().then(()=>say($('#sync').textContent));$('#disc').onclick=()=>{store.set(TK,null);conn();st('Changes save on this device only')};
+$('#now').onclick=()=>sync().then(()=>say($('#sync').textContent));$('#disc').onclick=()=>{$('#fix').hidden=true;store.set(TK,null);conn();st('Changes save on this device only')};
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#panel').open)sync()});
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{S=merge(S,norm(JSON.parse(e.newValue)));render()}catch{}});
 theme();conn();route();render();sync();

@@ -54,7 +54,7 @@ main h2{padding:1.25rem 0 .75rem}
 .none{padding:2.5rem 1rem;text-align:center;color:var(--soft)}.none button{margin-top:1rem;color:var(--ink)}
 .log{list-style:none;padding:0;max-width:46rem}.log li{padding:.7rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}.log time{color:var(--soft);font-size:.875rem;white-space:nowrap}
 .settings{max-width:42rem}.block{padding:1.1rem 0;border-top:1px solid var(--line)}.block>*+*{margin-top:.7rem}.block ol{padding-left:1.3rem}
-.block button,.block .btn{margin-right:.35rem;margin-bottom:.35rem}.btn{position:relative}.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}.btn:focus-within{outline:3px solid var(--act)}
+.block button,.block .btn{margin-right:.35rem;margin-bottom:.35rem}.block .seg button{margin:0}.btn{position:relative}.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}.btn:focus-within{outline:3px solid var(--act)}
 #conn{display:flex;gap:.5rem;align-items:end;flex-wrap:wrap}#conn label{flex:1 1 14rem}#conn button{margin:0}.hint{font-size:.875rem;color:var(--soft)}summary{cursor:pointer;min-height:32px}
 .tabs{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--steel2);padding-bottom:env(safe-area-inset-bottom);z-index:10}
 .tabs a{color:#fff;text-decoration:none;min-height:56px;display:grid;place-items:center;font-weight:550;border-top:4px solid transparent}.tabs a[aria-current]{border-color:#fff;font-weight:750}

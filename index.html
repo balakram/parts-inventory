@@ -44,11 +44,16 @@
       <div class="block"><h3>Sync between devices</h3>
         <p>Every device can see the last synced list. To save changes from this device, connect it with a GitHub key.</p>
         <details><summary>How to get a key</summary><ol>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a>.</li>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Parts+cabinet&amp;contents=write" target="_blank" rel="noopener">GitHub's new token page</a>.</li>
           <li>Under Repository access, choose Only select repositories and pick <b id="rname"></b>.</li>
-          <li>Under Permissions, set Contents to Read and write.</li>
+          <li>Under Permissions, check that Contents is listed as Read and write. If it is not there, choose Add permissions, tick Contents, then change Read-only to Read and write.</li>
           <li>Generate the token, copy it and paste it below.</li></ol></details>
         <form id="conn"><label>GitHub key<input id="tok" type="password" autocomplete="off" required></label><button class="primary">Connect</button></form>
+        <div id="fix" hidden><p><b>This key can read the list but not save it.</b> You can correct the same key, so there is nothing new to paste:</p><ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your GitHub tokens</a>, choose this key, then Edit.</li>
+          <li>Under Repository access, choose Only select repositories and pick parts-inventory.</li>
+          <li>Under Permissions, add Contents and set it to Read and write.</li>
+          <li>Choose Update, come back here and choose Sync now.</li></ol></div>
         <div id="connected" hidden><button id="now" class="primary">Sync now</button> <button id="disc">Disconnect</button></div>
         <p class="hint">The key stays in this browser. Use it only on your own devices. The synced list is public, because the repository is public.</p>
       </div>
